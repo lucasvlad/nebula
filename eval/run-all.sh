@@ -57,7 +57,8 @@ $(($(sysctl -n hw.memsize 2>/dev/null || echo 0) / 1073741824)) GiB RAM, $(uname
   echo "| Dropped connections (resume) | [delta-and-resume.md](delta-and-resume.md), [large-files.md](large-files.md) |"
   echo "| Security | [correctness-and-security.md](correctness-and-security.md) |"
   echo
-  echo "Regenerate with \`eval/run-all.sh\`."
+  echo "Regenerate with \`eval/run-all.sh\`. Results between two real machines over a real"
+  echo "network come from \`eval/network.py run user@other-machine\` (\`network-*.md\`)."
 } >"$OUT/README.md"
 
 echo "done: $OUT/"

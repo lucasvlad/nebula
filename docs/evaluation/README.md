@@ -14,4 +14,5 @@
 | Dropped connections (resume) | [delta-and-resume.md](delta-and-resume.md), [large-files.md](large-files.md) |
 | Security | [correctness-and-security.md](correctness-and-security.md) |
 
-Regenerate with `eval/run-all.sh`.
+Regenerate with `eval/run-all.sh`. Results between two real machines over a real
+network come from `eval/network.py run user@other-machine` (`network-*.md`).
