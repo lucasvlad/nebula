@@ -1060,7 +1060,10 @@ impl Engine {
         {
             debug!("{path}: already identical; recorded the other device's version history");
         } else {
-            info!("{path}: updated from the other device");
+            info!(
+                "{path}: updated from the other device ({} of {} bytes transferred)",
+                d.fetched, entry.size
+            );
             self.events.push(Event::FileReceived {
                 folder: d.folder.label.clone(),
                 path: path.clone(),
