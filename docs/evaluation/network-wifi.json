@@ -1,0 +1,660 @@
+{
+  "info": {
+    "here": {
+      "os": "macOS 26.0",
+      "short": "macOS",
+      "cpu": "Apple M3",
+      "ram_gib": 16,
+      "kernel": "Darwin 25.0.0",
+      "commit": "dff1a5f",
+      "nebula": "nebula 0.1.0"
+    },
+    "there": {
+      "os": "Ubuntu 26.04.1 LTS",
+      "short": "Ubuntu",
+      "cpu": "Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz",
+      "ram_gib": 7,
+      "kernel": "Linux 7.0.0-44-generic",
+      "commit": "dff1a5f",
+      "nebula": "nebula 0.1.0"
+    }
+  },
+  "link": {
+    "here": {
+      "iface": "en0",
+      "kind": "Wi-Fi",
+      "rate": "802.11n, channel 153 (5GHz, 20MHz), 130 Mbit/s link"
+    },
+    "there": {
+      "iface": "wlo1",
+      "kind": "Wi-Fi",
+      "rate": "130.0 MBit/s link"
+    }
+  },
+  "rtt": {
+    "min_ms": 2.686,
+    "avg_ms": 146.117,
+    "max_ms": 493.609,
+    "loss_pct": 0.0
+  },
+  "directions": {
+    "push": {
+      "title": "macOS \u2192 Ubuntu",
+      "raw_mib_s": 3.927279618708826,
+      "sizes": [
+        {
+          "mib": 1,
+          "runs": 3,
+          "seconds": 0.7780764102935791,
+          "mib_per_s": 1.2852208173522264,
+          "mib_per_s_min": 0.39867331441562476,
+          "mib_per_s_max": 3.110613066742807,
+          "peak_sender_mib": 13.046875,
+          "peak_receiver_mib": 9.71875,
+          "identical": true
+        },
+        {
+          "mib": 100,
+          "runs": 3,
+          "seconds": 31.308812856674194,
+          "mib_per_s": 3.193988876479636,
+          "mib_per_s_min": 3.047724878781242,
+          "mib_per_s_max": 3.214079769409786,
+          "peak_sender_mib": 17.734375,
+          "peak_receiver_mib": 13.0078125,
+          "identical": true
+        },
+        {
+          "mib": 1024,
+          "runs": 3,
+          "seconds": 336.855694770813,
+          "mib_per_s": 3.039877359641197,
+          "mib_per_s_min": 3.0253808606652104,
+          "mib_per_s_max": 3.06765178126814,
+          "peak_sender_mib": 86.8125,
+          "peak_receiver_mib": 36.53125,
+          "identical": true
+        }
+      ],
+      "delta": [
+        {
+          "change": "Overwrite 1 byte in the middle",
+          "elapsed": 1.6699402332305908,
+          "transferred": 12881,
+          "size": 104857600,
+          "wire_rx": 467819
+        },
+        {
+          "change": "Insert 1 byte at the start",
+          "elapsed": 1.5811982154846191,
+          "transferred": 24089,
+          "size": 104857601,
+          "wire_rx": 478043
+        },
+        {
+          "change": "Append 1 MiB at the end",
+          "elapsed": 1.961024522781372,
+          "transferred": 1066043,
+          "size": 105906177,
+          "wire_rx": 1582047
+        }
+      ],
+      "small_s": [
+        2.1523900032043457,
+        0.6937508583068848,
+        0.7069010734558105,
+        0.7250912189483643,
+        0.8337481021881104
+      ],
+      "resume": {
+        "mib": 1024,
+        "elapsed": 162.17248106002808,
+        "peak_kib": 26252,
+        "transferred": 536789181,
+        "size": 1073741824,
+        "wire_rx": 572938928,
+        "sha256": "769f9a9df014d9b2a6e9daa6775496d4a0cb80e6124bd7ccce97836d04eb3895",
+        "killed_after_s": 154.93614506721497,
+        "kept_bytes": 536952643,
+        "resumed_chunks": [
+          65718,
+          131342
+        ],
+        "identical": true
+      }
+    },
+    "pull": {
+      "title": "Ubuntu \u2192 macOS",
+      "raw_mib_s": 4.029880793447731,
+      "sizes": [
+        {
+          "mib": 1,
+          "runs": 3,
+          "seconds": 0.4056692123413086,
+          "mib_per_s": 2.4650625918307374,
+          "mib_per_s_min": 2.457300036616624,
+          "mib_per_s_max": 2.4776086252808818,
+          "peak_sender_mib": 9.7265625,
+          "peak_receiver_mib": 12.640625,
+          "identical": true
+        },
+        {
+          "mib": 100,
+          "runs": 3,
+          "seconds": 27.78490400314331,
+          "mib_per_s": 3.5990766780654337,
+          "mib_per_s_min": 3.347423870361643,
+          "mib_per_s_max": 3.90727368256891,
+          "peak_sender_mib": 13.63671875,
+          "peak_receiver_mib": 14.28125,
+          "identical": true
+        },
+        {
+          "mib": 1024,
+          "runs": 3,
+          "seconds": 270.7211608886719,
+          "mib_per_s": 3.782489690272485,
+          "mib_per_s_min": 3.7585013592327687,
+          "mib_per_s_max": 3.852643835608242,
+          "peak_sender_mib": 55.828125,
+          "peak_receiver_mib": 48.875,
+          "identical": true
+        }
+      ],
+      "delta": [
+        {
+          "change": "Overwrite 1 byte in the middle",
+          "elapsed": 1.4085807800292969,
+          "transferred": 11835,
+          "size": 104857600,
+          "wire_rx": 510511
+        },
+        {
+          "change": "Insert 1 byte at the start",
+          "elapsed": 2.0282788276672363,
+          "transferred": 4765,
+          "size": 104857601,
+          "wire_rx": 497009
+        },
+        {
+          "change": "Append 1 MiB at the end",
+          "elapsed": 1.988171100616455,
+          "transferred": 1050340,
+          "size": 105906177,
+          "wire_rx": 1628833
+        }
+      ],
+      "small_s": [
+        0.7297499179840088,
+        0.4943070411682129,
+        0.4441499710083008,
+        0.4387190341949463,
+        0.5428531169891357
+      ],
+      "resume": {
+        "mib": 1024,
+        "elapsed": 209.95397806167603,
+        "peak_kib": 28816,
+        "transferred": 536797792,
+        "size": 1073741824,
+        "wire_rx": 570362943,
+        "sha256": "eac8bed2884767b79f15e3ed96fd1182e9a4326ae65b959f08def6050e89009a",
+        "killed_after_s": 171.0855758190155,
+        "kept_bytes": 536944032,
+        "resumed_chunks": [
+          65232,
+          130696
+        ],
+        "identical": true
+      }
+    }
+  },
+  "runs": [
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "raw-tcp",
+      "size_mib": 100,
+      "run": 1,
+      "seconds": 25.462918281555176,
+      "mib_per_s": 3.927279618708826
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "raw-tcp",
+      "size_mib": 100,
+      "run": 2,
+      "seconds": 26.38958430290222,
+      "mib_per_s": 3.789373824619223
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "raw-tcp",
+      "size_mib": 100,
+      "run": 3,
+      "seconds": 25.163382530212402,
+      "mib_per_s": 3.974028526567724
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "transfer",
+      "size_mib": 1,
+      "run": 1,
+      "seconds": 0.32148003578186035,
+      "mib_per_s": 3.110613066742807,
+      "transferred_bytes": 1048576,
+      "wire_rx_bytes": 1109170,
+      "peak_sender_mib": 12.71875,
+      "peak_receiver_mib": 9.51953125,
+      "identical": true
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "transfer",
+      "size_mib": 1,
+      "run": 2,
+      "seconds": 0.7780764102935791,
+      "mib_per_s": 1.2852208173522264,
+      "transferred_bytes": 1048576,
+      "wire_rx_bytes": 1110736,
+      "peak_sender_mib": 12.84375,
+      "peak_receiver_mib": 9.71875,
+      "identical": true
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "transfer",
+      "size_mib": 1,
+      "run": 3,
+      "seconds": 2.50831937789917,
+      "mib_per_s": 0.39867331441562476,
+      "transferred_bytes": 1048576,
+      "wire_rx_bytes": 1111436,
+      "peak_sender_mib": 13.046875,
+      "peak_receiver_mib": 9.4296875,
+      "identical": true
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "transfer",
+      "size_mib": 100,
+      "run": 1,
+      "seconds": 31.113104581832886,
+      "mib_per_s": 3.214079769409786,
+      "transferred_bytes": 101067592,
+      "wire_rx_bytes": 111349909,
+      "peak_sender_mib": 17.53125,
+      "peak_receiver_mib": 13.0078125,
+      "identical": true
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "transfer",
+      "size_mib": 100,
+      "run": 2,
+      "seconds": 31.308812856674194,
+      "mib_per_s": 3.193988876479636,
+      "transferred_bytes": 104857600,
+      "wire_rx_bytes": 110826849,
+      "peak_sender_mib": 16.703125,
+      "peak_receiver_mib": 10.98828125,
+      "identical": true
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "transfer",
+      "size_mib": 100,
+      "run": 3,
+      "seconds": 32.811360597610474,
+      "mib_per_s": 3.047724878781242,
+      "transferred_bytes": 100632967,
+      "wire_rx_bytes": 111531544,
+      "peak_sender_mib": 17.734375,
+      "peak_receiver_mib": 11.88671875,
+      "identical": true
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "transfer",
+      "size_mib": 1024,
+      "run": 1,
+      "seconds": 338.46978187561035,
+      "mib_per_s": 3.0253808606652104,
+      "transferred_bytes": 1073741824,
+      "wire_rx_bytes": 1199000152,
+      "peak_sender_mib": 85.796875,
+      "peak_receiver_mib": 32.0625,
+      "identical": true
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "transfer",
+      "size_mib": 1024,
+      "run": 2,
+      "seconds": 336.855694770813,
+      "mib_per_s": 3.039877359641197,
+      "transferred_bytes": 1073741824,
+      "wire_rx_bytes": 1176163881,
+      "peak_sender_mib": 86.8125,
+      "peak_receiver_mib": 36.27734375,
+      "identical": true
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "transfer",
+      "size_mib": 1024,
+      "run": 3,
+      "seconds": 333.80581402778625,
+      "mib_per_s": 3.06765178126814,
+      "transferred_bytes": 1073741824,
+      "wire_rx_bytes": 1161269055,
+      "peak_sender_mib": 86.671875,
+      "peak_receiver_mib": 36.53125,
+      "identical": true
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "delta:overwrite-byte",
+      "size_mib": 100,
+      "run": 1,
+      "seconds": 1.6699402332305908,
+      "transferred_bytes": 12881,
+      "wire_rx_bytes": 467819
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "delta:insert-byte",
+      "size_mib": 100,
+      "run": 1,
+      "seconds": 1.5811982154846191,
+      "transferred_bytes": 24089,
+      "wire_rx_bytes": 478043
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "delta:append-mib",
+      "size_mib": 100,
+      "run": 1,
+      "seconds": 1.961024522781372,
+      "transferred_bytes": 1066043,
+      "wire_rx_bytes": 1582047
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "small-file",
+      "size_mib": 0,
+      "run": 1,
+      "seconds": 2.1523900032043457,
+      "transferred_bytes": 1024,
+      "wire_rx_bytes": 2403
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "small-file",
+      "size_mib": 0,
+      "run": 2,
+      "seconds": 0.6937508583068848,
+      "transferred_bytes": 1024,
+      "wire_rx_bytes": 2011
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "small-file",
+      "size_mib": 0,
+      "run": 3,
+      "seconds": 0.7069010734558105,
+      "transferred_bytes": 1024,
+      "wire_rx_bytes": 1995
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "small-file",
+      "size_mib": 0,
+      "run": 4,
+      "seconds": 0.7250912189483643,
+      "transferred_bytes": 1024,
+      "wire_rx_bytes": 2055
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "small-file",
+      "size_mib": 0,
+      "run": 5,
+      "seconds": 0.8337481021881104,
+      "transferred_bytes": 1024,
+      "wire_rx_bytes": 2415
+    },
+    {
+      "direction": "macOS \u2192 Ubuntu",
+      "test": "resume",
+      "size_mib": 1024,
+      "run": 1,
+      "seconds": 162.17248106002808,
+      "transferred_bytes": 536789181,
+      "wire_rx_bytes": 572938928,
+      "identical": true
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "raw-tcp",
+      "size_mib": 100,
+      "run": 1,
+      "seconds": 24.814629793167114,
+      "mib_per_s": 4.029880793447731
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "raw-tcp",
+      "size_mib": 100,
+      "run": 2,
+      "seconds": 34.37942910194397,
+      "mib_per_s": 2.9087161309012415
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "raw-tcp",
+      "size_mib": 100,
+      "run": 3,
+      "seconds": 24.80325198173523,
+      "mib_per_s": 4.031729390712098
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "transfer",
+      "size_mib": 1,
+      "run": 1,
+      "seconds": 0.4069507122039795,
+      "mib_per_s": 2.457300036616624,
+      "transferred_bytes": 1048576,
+      "wire_rx_bytes": 1106038,
+      "peak_sender_mib": 9.7265625,
+      "peak_receiver_mib": 12.34375,
+      "identical": true
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "transfer",
+      "size_mib": 1,
+      "run": 2,
+      "seconds": 0.40361499786376953,
+      "mib_per_s": 2.4776086252808818,
+      "transferred_bytes": 1048576,
+      "wire_rx_bytes": 1106640,
+      "peak_sender_mib": 9.58984375,
+      "peak_receiver_mib": 12.640625,
+      "identical": true
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "transfer",
+      "size_mib": 1,
+      "run": 3,
+      "seconds": 0.4056692123413086,
+      "mib_per_s": 2.4650625918307374,
+      "transferred_bytes": 1048576,
+      "wire_rx_bytes": 1107353,
+      "peak_sender_mib": 9.66015625,
+      "peak_receiver_mib": 12.21875,
+      "identical": true
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "transfer",
+      "size_mib": 100,
+      "run": 1,
+      "seconds": 29.873718976974487,
+      "mib_per_s": 3.347423870361643,
+      "transferred_bytes": 104857600,
+      "wire_rx_bytes": 110851335,
+      "peak_sender_mib": 13.1796875,
+      "peak_receiver_mib": 14.203125,
+      "identical": true
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "transfer",
+      "size_mib": 100,
+      "run": 2,
+      "seconds": 25.593292951583862,
+      "mib_per_s": 3.90727368256891,
+      "transferred_bytes": 104857600,
+      "wire_rx_bytes": 110805977,
+      "peak_sender_mib": 13.35546875,
+      "peak_receiver_mib": 14.234375,
+      "identical": true
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "transfer",
+      "size_mib": 100,
+      "run": 3,
+      "seconds": 27.78490400314331,
+      "mib_per_s": 3.5990766780654337,
+      "transferred_bytes": 104857600,
+      "wire_rx_bytes": 110826418,
+      "peak_sender_mib": 13.63671875,
+      "peak_receiver_mib": 14.28125,
+      "identical": true
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "transfer",
+      "size_mib": 1024,
+      "run": 1,
+      "seconds": 265.7915041446686,
+      "mib_per_s": 3.852643835608242,
+      "transferred_bytes": 1073741824,
+      "wire_rx_bytes": 1134169596,
+      "peak_sender_mib": 55.5625,
+      "peak_receiver_mib": 48.578125,
+      "identical": true
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "transfer",
+      "size_mib": 1024,
+      "run": 2,
+      "seconds": 272.4490168094635,
+      "mib_per_s": 3.7585013592327687,
+      "transferred_bytes": 1073741824,
+      "wire_rx_bytes": 1138474785,
+      "peak_sender_mib": 55.828125,
+      "peak_receiver_mib": 48.875,
+      "identical": true
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "transfer",
+      "size_mib": 1024,
+      "run": 3,
+      "seconds": 270.7211608886719,
+      "mib_per_s": 3.782489690272485,
+      "transferred_bytes": 1073741824,
+      "wire_rx_bytes": 1135245831,
+      "peak_sender_mib": 55.6484375,
+      "peak_receiver_mib": 47.765625,
+      "identical": true
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "delta:overwrite-byte",
+      "size_mib": 100,
+      "run": 1,
+      "seconds": 1.4085807800292969,
+      "transferred_bytes": 11835,
+      "wire_rx_bytes": 510511
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "delta:insert-byte",
+      "size_mib": 100,
+      "run": 1,
+      "seconds": 2.0282788276672363,
+      "transferred_bytes": 4765,
+      "wire_rx_bytes": 497009
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "delta:append-mib",
+      "size_mib": 100,
+      "run": 1,
+      "seconds": 1.988171100616455,
+      "transferred_bytes": 1050340,
+      "wire_rx_bytes": 1628833
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "small-file",
+      "size_mib": 0,
+      "run": 1,
+      "seconds": 0.7297499179840088,
+      "transferred_bytes": 1024,
+      "wire_rx_bytes": 22380
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "small-file",
+      "size_mib": 0,
+      "run": 2,
+      "seconds": 0.4943070411682129,
+      "transferred_bytes": 1024,
+      "wire_rx_bytes": 18539
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "small-file",
+      "size_mib": 0,
+      "run": 3,
+      "seconds": 0.4441499710083008,
+      "transferred_bytes": 1024,
+      "wire_rx_bytes": 13287
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "small-file",
+      "size_mib": 0,
+      "run": 4,
+      "seconds": 0.4387190341949463,
+      "transferred_bytes": 1024,
+      "wire_rx_bytes": 2574
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "small-file",
+      "size_mib": 0,
+      "run": 5,
+      "seconds": 0.5428531169891357,
+      "transferred_bytes": 1024,
+      "wire_rx_bytes": 2860
+    },
+    {
+      "direction": "Ubuntu \u2192 macOS",
+      "test": "resume",
+      "size_mib": 1024,
+      "run": 1,
+      "seconds": 209.95397806167603,
+      "transferred_bytes": 536797792,
+      "wire_rx_bytes": 570362943,
+      "identical": true
+    }
+  ]
+}
