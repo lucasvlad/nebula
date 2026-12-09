@@ -11,6 +11,7 @@ use std::collections::{HashSet, VecDeque};
 use std::fs;
 use std::time::Instant;
 
+use nebula_core::chunker::{RollingChunker, chunk_all};
 use nebula_core::{DeviceId, Digest};
 use nebula_sync::engine::{Engine, Input, Output};
 use nebula_sync::protocol::Message;
@@ -256,6 +257,81 @@ fn delta_efficiency(size: usize) {
     );
 }
 
+/// Chunk data that must be sent after `edit`: chunks of the edited file
+/// that the original does not have (what the engine fetches).
+fn new_chunk_bytes(old: &[u8], new: &[u8]) -> u64 {
+    let chunks = |d: &[u8]| chunk_all(d, RollingChunker::default()).unwrap().chunks;
+    let have: HashSet<Digest> = chunks(old).into_iter().map(|c| c.hash).collect();
+    let mut sent = HashSet::new();
+    chunks(new)
+        .into_iter()
+        .filter(|c| !have.contains(&c.hash) && sent.insert(c.hash))
+        .map(|c| u64::from(c.len))
+        .sum()
+}
+
+/// One edit's cost depends on the size of the chunk it lands in (2 to 64
+/// KiB), so a single file is one sample. This repeats the edits on many
+/// different random files.
+fn delta_spread(trials: usize) {
+    const SIZE: usize = 2 * MB;
+    println!(
+        "## Delta cost across {trials} different random files
+"
+    );
+    println!(
+        "The table above uses one file. A single edit costs whatever the chunk it lands in \
+         costs, so the same edit on a different file sends a different amount. Here each edit \
+         is made on {trials} different {} MiB random files (chunk boundaries depend only on \
+         nearby bytes, so file size doesn't matter).\n",
+        SIZE / MB
+    );
+    println!(
+        "| Change | Median | Mean | 10th to 90th percentile | Range | At most 8 KiB | Fixed 8 KiB blocks would send |"
+    );
+    println!("|---|---|---|---|---|---|---|");
+    let mut overwrite = Vec::with_capacity(trials);
+    let mut insert = Vec::with_capacity(trials);
+    for i in 0..trials {
+        let original = fresh(SIZE, &format!("spread {i}"));
+        let mut o = original.clone();
+        o[SIZE / 2] ^= 0xff;
+        overwrite.push(new_chunk_bytes(&original, &o));
+        let mut v = vec![b'!'];
+        v.extend_from_slice(&original);
+        insert.push(new_chunk_bytes(&original, &v));
+    }
+    let k = |b: u64| format!("{:.1} KiB", b as f64 / 1024.0);
+    for (name, mut v, fixed) in [
+        (
+            "Overwrite 1 byte in the middle",
+            overwrite,
+            "8.0 KiB".to_string(),
+        ),
+        (
+            "Insert 1 byte at the start",
+            insert,
+            "the whole file".to_string(),
+        ),
+    ] {
+        v.sort_unstable();
+        let at = |p: f64| v[((v.len() - 1) as f64 * p).round() as usize];
+        let mean = v.iter().sum::<u64>() as f64 / v.len() as f64;
+        let small = v.iter().filter(|&&b| b <= 8 * 1024).count();
+        println!(
+            "| {name} | {} | {:.1} KiB | {} to {} | {} to {} | {:.0} % of files | {fixed} |",
+            k(at(0.5)),
+            mean / 1024.0,
+            k(at(0.1)),
+            k(at(0.9)),
+            k(v[0]),
+            k(v[v.len() - 1]),
+            small as f64 * 100.0 / v.len() as f64
+        );
+    }
+    println!();
+}
+
 fn resume(size: usize) {
     println!(
         "## Resume after a dropped connection ({} MiB file)\n",
@@ -301,6 +377,7 @@ fn main() {
          as on the wire. Chunker: content-defined, 2 / 8 / 64 KiB (min / avg / max).\n"
     );
     delta_efficiency(100 * MB);
+    delta_spread(2000);
     resume(100 * MB);
     println!("_Generated in {:.1} s._", started.elapsed().as_secs_f64());
 }
