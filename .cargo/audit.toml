@@ -1,0 +1,8 @@
+[advisories]
+ignore = [
+    # curve25519-dalek 4.1.3 (via spake2 0.4, which has no release on 5.x yet).
+    # The bug is in the AVX-512 backend, which 4.1.3 only selects when built
+    # with a nightly compiler. Nebula builds on stable, so it uses the serial
+    # or AVX2 backend and is unaffected. Drop this once spake2 moves to 5.1+.
+    "RUSTSEC-2026-0620",
+]
