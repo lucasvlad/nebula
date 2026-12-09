@@ -33,7 +33,7 @@ fn may_dial(me: &DeviceId, peer: &DeviceId, offline_since: &HashMap<DeviceId, In
 
 /// Explicit addresses (`--connect`, or added from the app) may answer as
 /// any paired device; once one has, it is skipped while that device is
-/// connected.
+/// connected. They are dialled without the [`HIGHER_ID_WAIT`].
 pub async fn run(d: Arc<Daemon>) {
     let mut known: HashMap<String, DeviceId> = HashMap::new();
     let mut offline_since: HashMap<DeviceId, Instant> = HashMap::new();
@@ -59,11 +59,17 @@ pub async fn run(d: Arc<Daemon>) {
             }
         }
         let due = |dev: &DeviceId| !d.sessions.is_live(dev) && may_dial(&d.me, dev, &offline_since);
+        let offline = |dev: &DeviceId| !d.sessions.is_live(dev);
 
+        // An address the user gave is dialled at once, without the
+        // dial-order wait: usually only one side has been given the
+        // other's address, and waiting would delay every `--connect` start
+        // by up to a round. If both sides were given addresses, the
+        // registry still keeps just one session.
         for addr in &explicit {
             let wanted = match known.get(addr) {
-                Some(dev) => peers.iter().any(|p| p.device_id == *dev) && due(dev),
-                None => peers.iter().any(|p| due(&p.device_id)),
+                Some(dev) => peers.iter().any(|p| p.device_id == *dev) && offline(dev),
+                None => peers.iter().any(|p| offline(&p.device_id)),
             };
             if !wanted {
                 continue;
