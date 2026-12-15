@@ -1,0 +1,46 @@
+# cargo-deny policy. Run locally with `cargo deny check`.
+# Nebula may be sold commercially, so copyleft licenses (GPL/AGPL/LGPL-only) are not allowed in the
+# dependency graph. MPL-2.0 is file-level copyleft and is fine for unmodified dependencies.
+
+[graph]
+all-features = false
+
+[advisories]
+yanked = "deny"
+ignore = []
+
+[licenses]
+confidence-threshold = 0.9
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "CC0-1.0",
+    "BSL-1.0",
+    "Unlicense",
+    "Unicode-3.0",
+    "MPL-2.0",
+    "NCSA",
+]
+# Our own crates are unlicensed (all rights reserved) until the license decision lands.
+private = { ignore = true }
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-git = [
+    # GPUI-recommended patches, see the root Cargo.toml.
+    "https://github.com/zed-industries/calloop",
+    "https://github.com/zed-industries/khronos-egl",
+]

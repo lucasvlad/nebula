@@ -1,0 +1,24 @@
+[package]
+name = "nebula-app"
+description = "Nebula desktop app (GPUI)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "nebula"
+path = "src/main.rs"
+
+[dependencies]
+nebula-core.workspace = true
+gpui-kit.workspace = true
+
+# gpui-kit enables X11 only; most current Linux desktops (incl. EndeavourOS/KDE/GNOME) run Wayland.
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { workspace = true, features = ["wayland"] }
+
+[lints]
+workspace = true

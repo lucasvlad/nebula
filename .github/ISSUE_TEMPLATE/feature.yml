@@ -1,0 +1,21 @@
+name: Feature / task
+description: A feature, improvement or roadmap task
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be possible afterwards, from the user's point of view?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and acceptance criteria
+      placeholder: "- [ ] ..."
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Who builds it
+      options: ["Undecided", "Lucas (hands-on)", "Claude", "Pair (Lucas core, Claude plumbing/UI)"]

@@ -1,0 +1,8 @@
+/target
+.DS_Store
+*.swp
+.idea/
+.vscode/
+*.bak
+# Local dev state when running with NEBULA_HOME inside the repo
+/.nebula-dev/

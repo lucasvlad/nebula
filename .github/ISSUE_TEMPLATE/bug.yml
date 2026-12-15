@@ -1,0 +1,30 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Pair two devices\n2. ..."
+  - type: input
+    id: version
+    attributes:
+      label: Nebula version / commit
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system(s)
+      multiple: true
+      options: [macOS, Windows, Linux]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      render: text

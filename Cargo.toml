@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+default-members = ["crates/nebula-app"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.100"
+authors = ["Lucas Vlad"]
+repository = "https://github.com/lucasvlad/nebula"
+publish = false
+# License is not decided yet (see docs/ROADMAP.md, "Open decisions"). Until then: all rights reserved.
+
+[workspace.dependencies]
+nebula-core = { path = "crates/nebula-core" }
+
+gpui-kit = "1"
+gpui_platform = "0.3"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+
+[profile.dev.package."*"]
+# Dependencies (GPUI especially) are much faster optimized; our own crates stay debuggable.
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+
+# GPUI recommends these application-level patches (Cargo ignores [patch] in dependencies).
+# See https://github.com/zed-industries/gpui#optional-dependency-patches
+[patch.crates-io]
+calloop = { git = "https://github.com/zed-industries/calloop", rev = "3759371fee14c40066d64777e2a36b6ffcc22590" }
+khronos-egl = { git = "https://github.com/zed-industries/khronos-egl", rev = "42214b36347b108fd9630ca6254b96dde59e04fe" }

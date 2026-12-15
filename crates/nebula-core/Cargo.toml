@@ -1,0 +1,14 @@
+[package]
+name = "nebula-core"
+description = "Pure sync primitives for Nebula: paths, version vectors, chunking, conflict rules. No IO, no network."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
