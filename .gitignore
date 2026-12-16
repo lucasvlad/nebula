@@ -6,3 +6,5 @@
 *.bak
 # Local dev state when running with NEBULA_HOME inside the repo
 /.nebula-dev/
+# Agent worktrees (Claude Code)
+/.claude/worktrees/
