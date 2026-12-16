@@ -1,0 +1,23 @@
+[package]
+name = "nebula-store"
+description = "Nebula's local index: SQLite (WAL) with migrations."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+getrandom.workspace = true
+nebula-core.workspace = true
+postcard.workspace = true
+rusqlite.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

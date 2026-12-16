@@ -1,0 +1,23 @@
+[package]
+name = "nebula-sync"
+description = "Nebula sync machinery: folder watching, scanning and (later) the sync engine."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+nebula-core.workspace = true
+nebula-store.workspace = true
+notify-debouncer-full.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 1ad37daa4eb700ee2ed9b51520d4bb1656b3ca39a5005c14ec14a4ad9471e909 # shrinks to a = VersionVector({}), b = VersionVector({})
+cc ae17211cb369edda4d829c29d49eda488af7f30a238a03a0f43d807dc8f9a1dd # shrinks to a = VersionVector({}), b = VersionVector({}), c = VersionVector({})

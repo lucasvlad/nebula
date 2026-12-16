@@ -14,9 +14,23 @@ license = "PolyForm-Noncommercial-1.0.0"
 
 [workspace.dependencies]
 nebula-core = { path = "crates/nebula-core" }
+nebula-store = { path = "crates/nebula-store" }
 
 gpui-kit = "1"
 gpui_platform = "0.3"
+
+blake3 = "1.8.9"
+fastcdc = "5.0.0"
+getrandom = "0.4"
+notify-debouncer-full = "0.8"
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+proptest = "1.12"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+thiserror = "2"
+tracing = "0.1"
+unicode-normalization = "0.1"
 
 [workspace.lints.rust]
 unsafe_code = "deny"
