@@ -23,3 +23,8 @@ gpui_platform = { workspace = true, features = ["wayland"] }
 
 [lints]
 workspace = true
+
+[features]
+# Lets scripts drive the running app and take screenshots (debug builds only).
+# See https://gpui-kit.com/docs/driver.md
+driver = ["gpui-kit/driver"]
