@@ -3,4 +3,6 @@
 //!
 //! Only folders the user explicitly added are ever watched or scanned.
 
+pub mod ignore;
+pub mod scanner;
 pub mod watcher;

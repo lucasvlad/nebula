@@ -10,6 +10,13 @@
 pub const PROTOCOL_VERSION: u32 = 0;
 
 pub mod chunker;
+pub mod conflict;
+mod id;
+pub mod manifest;
+pub mod path;
+pub mod version;
+
+pub use id::{DeviceId, Digest, FolderId};
 
 #[cfg(test)]
 mod tests {
