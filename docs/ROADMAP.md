@@ -9,10 +9,14 @@ Nebula links all your computers into one private network of devices, like a
 tailnet but for files. It has no cloud, no account and no subscription for
 personal use.
 
+- **Opt-in, always.** Nothing is shared or synced by default:
+  - A folder exists in Nebula only after you add it on a device.
+  - Each other device must accept it before anything downloads.
+  - Nothing outside opted-in folders is ever scanned, indexed or visible to peers.
 - **Sync what you choose.** A folder you add stays identical on every device
   that mirrors it, with edits flowing in all directions.
 - **See everything, store only what you need** (v0.3). Every device's shared
-  folders show up in Finder / File Explorer as placeholders. Bytes are fetched
+  folders (only those you opted in) show up in Finder / File Explorer as placeholders. Bytes are fetched
   only when a file is opened, and frequently used files stay cached.
 - **Works anywhere.** It syncs over the LAN first, across the internet via hole
   punching (relay as fallback), and later over local radio links such as
@@ -30,8 +34,8 @@ but the product is designed fresh.
 |---|---|
 | **Device** | One installation. Its identity is an Ed25519 key pair, which is also its iroh `EndpointId`. Keys never leave the device. |
 | **Network** | The set of devices you trust, similar to a tailnet. You pair a new device with *any* member, and membership then spreads to every member as signed records. Unpairing revokes trust everywhere. |
-| **Shared folder** | A folder that one device publishes to the network. It has a stable folder ID; the label and local path can differ per device. |
-| **Mode** (per device, per folder) | **Mirror**: a full two-way copy kept in sync (MVP). **On-demand**: placeholders, fetched when opened (v0.3). **Off**: visible in the app only. |
+| **Shared folder** | A folder that a device explicitly publishes to the network (opt-in; never automatic). It has a stable folder ID; the label and local path can differ per device. |
+| **Mode** (per device, per folder) | **Off** (default for a folder offered by another device): visible in the app only, nothing downloaded. **Mirror**: a full two-way copy kept in sync (MVP). **On-demand**: placeholders, fetched when opened (v0.3). |
 | **Index** | Per-folder metadata: path, size, chunk hashes, version vector, tombstones. Every device holds the index for every folder it can see, even when it has none of the bytes. This is what makes on-demand mode possible later. |
 
 ## Architecture
