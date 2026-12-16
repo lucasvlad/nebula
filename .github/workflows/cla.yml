@@ -1,0 +1,31 @@
+name: CLA
+
+# Contributors agree to CLA.md by ticking the box in the PR template.
+# Read-only: runs on `pull_request`, never on `pull_request_target`, and only reads the PR body.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  cla:
+    name: CLA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the CLA box is ticked
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          OWNER: ${{ github.repository_owner }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          case "$AUTHOR" in
+            "$OWNER"|dependabot\[bot\]|github-actions\[bot\])
+              echo "Maintainer or bot PR: CLA not required."; exit 0 ;;
+          esac
+          if printf '%s' "$BODY" | grep -Eiq '^[[:space:]]*-[[:space:]]*\[[xX]\][[:space:]]*I have read and agree to the Nebula Contributor License Agreement'; then
+            echo "CLA accepted by $AUTHOR."
+          else
+            echo "::error::Please tick the CLA box in the pull request description (see CLA.md)."
+            exit 1
+          fi

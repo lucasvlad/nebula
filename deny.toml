@@ -28,7 +28,7 @@ allow = [
     "MPL-2.0",
     "NCSA",
 ]
-# Our own crates are unlicensed (all rights reserved) until the license decision lands.
+# Our own crates are PolyForm-Noncommercial (see LICENSE.md); only third-party licenses are checked.
 private = { ignore = true }
 
 [bans]
