@@ -10,7 +10,7 @@ rust-version = "1.100"
 authors = ["Lucas Vlad"]
 repository = "https://github.com/lucasvlad/nebula"
 publish = false
-# License is not decided yet (see docs/ROADMAP.md, "Open decisions"). Until then: all rights reserved.
+license = "PolyForm-Noncommercial-1.0.0"
 
 [workspace.dependencies]
 nebula-core = { path = "crates/nebula-core" }

@@ -10,3 +10,5 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 - Project foundation: Cargo workspace, CI on macOS/Windows/Linux, cargo-deny policy,
   roadmap and architecture decision records, placeholder GPUI window.
+- Licensing: PolyForm Noncommercial 1.0.0 with commercial licenses for business use,
+  contributor license agreement and CONTRIBUTING guide.

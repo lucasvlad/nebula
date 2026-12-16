@@ -39,6 +39,13 @@ docs/
   decisions/     architecture decision records
 ```
 
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md). Contributors sign a short
+[CLA](CLA.md) by ticking a box in their first pull request.
+
 ## License
 
-Not yet decided — all rights reserved for now. See "Open decisions" in the roadmap.
+Nebula is **source-available** under the [PolyForm Noncommercial License 1.0.0](LICENSE.md):
+free for personal use, hobby projects, education, charities and government.
+Businesses and other commercial use need a commercial license — see [COMMERCIAL.md](COMMERCIAL.md).

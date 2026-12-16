@@ -25,6 +25,8 @@ Run fmt, clippy and tests before every commit. CI runs them on macOS, Windows an
 - Conventional Commit titles (`feat(sync): …`). One focused PR per task; squash-merge.
 - Merge only with green CI: `gh pr checks N --watch && gh pr merge N --squash --delete-branch`.
 - Update `CHANGELOG.md` (Unreleased) in user-visible PRs.
+- License: PolyForm Noncommercial + commercial (ADR 0005). Never add copyleft dependencies;
+  `cargo deny check` enforces it. Outside contributors must tick the CLA box (CLA workflow).
 - Who builds each task is decided per phase with Lucas. When Lucas is building a piece,
   don't implement it — review, explain, scaffold tests or interfaces only if asked.
 - Stop at phase exits with a short report and concrete things to test by hand.

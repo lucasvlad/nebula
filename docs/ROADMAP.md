@@ -188,7 +188,7 @@ Release, and the app runs from the tray at login.
 
 | Version | Theme | Highlights |
 |---|---|---|
-| **v0.2** | **Internet sync** (top priority) | iroh relays: n0 public relays by default, plus a custom relay setting and a self-hosting guide for `iroh-relay`. DNS/pkarr + DHT discovery. Invite link / QR pairing across networks. Connection badge (direct / relayed / LAN). Headless mode (`nebula` CLI) for an always-on home server or NAS. |
+| **v0.2** | **Internet sync** (top priority) | NAT traversal at zero running cost (relay/discovery strategy decided at the start of v0.2, see "Decisions & open questions"), custom relay setting, DNS/pkarr + DHT discovery. Invite link / QR pairing across networks. Connection badge (direct / relayed / LAN). Headless mode (`nebula` CLI) for an always-on home server or NAS. |
 | **v0.3** | **Device browser + on-demand files** | Split the background daemon from the UI over IPC. A "Nebula" location in Finder/Explorer with a folder per device. Placeholders: macOS File Provider (needs a paid Apple Developer account and a signed app extension), Windows Cloud Files API, Linux FUSE. "Always keep on this device" and "Free up space". Basic recency/frequency caching. |
 | **v0.4** | **File-manager integration** | Right-click "Add to Nebula", "Share with…" and "Keep offline". Sync status badges. Finder Sync / File Provider actions on macOS. `IExplorerCommand` with a sparse package on Windows 11. Nautilus/Dolphin extensions on Linux. |
 | **v0.5** | **Polish & trust** | Signed and notarized builds, auto-update, file version history / Nebula trash, bandwidth limits, pause per folder, selective sync, better conflict UX. |
@@ -205,27 +205,37 @@ Release, and the app runs from the tray at login.
 | Audit lessons | Clock-stamped counters, bounded queues and downloads, tombstones applied first, chunks accepted only from the peer that was asked, duplicate-session rule. |
 | Tauri UI | Dropped. |
 
-## Open decisions
+## Decisions & open questions
 
-1. **License** (blocks going public). We need: free for personal use, paid for
-   commercial use, no resold forks. That rules out MIT/Apache/AGPL. Candidates:
-   - **PolyForm Noncommercial 1.0.0** plus a separate commercial license sold
-     by you. This is the closest match.
-   - **BSL 1.1** with an additional use grant for personal use, converting to
-     Apache-2.0 after N years.
+**Decided**
 
-   Both are "source-available", not OSI open source. Accepting outside
-   contributions will need a CLA so you can relicense them. Until this is
-   decided, the repo stays **private** with no license (all rights reserved).
-2. **Name / trademark.** "Nebula" collides with Slack's Nebula, a well-known P2P
-   overlay network that is very close to this space. That's fine for now, but
-   worth a check before any commercial launch.
-3. **Paid developer accounts.** Apple Developer ($99/yr) is required for macOS
+- **License (2026-12-15, ADR 0005):** source-available under PolyForm Noncommercial
+  1.0.0. It is free for personal, educational, charitable and government use, and
+  commercial use needs a paid license (`COMMERCIAL.md`). Contributors agree to
+  `CLA.md` once, which keeps commercial licensing and future relicensing possible.
+  The repo is public.
+- **Name:** keep "Nebula". No trademark ambitions for now.
+
+**Open (decide when the phase needs it)**
+
+1. **Relays and internet discovery (v0.2).** Constraint: zero running cost for the
+   maintainer and zero cost for users. Only commercial customers pay. Background:
+   - On a LAN (all of v0.1, and the capstone) no relay is involved.
+   - Across the internet, devices behind NAT routers can't dial each other. A
+     relay mainly introduces them so they can hole-punch a *direct* connection.
+     It carries encrypted data only when punching fails.
+   - Free options to evaluate:
+     - Mainline DHT for discovery
+     - n0's public relays (rate-limited, meant for development)
+     - "peer relays": a Nebula device reachable from the internet relays for its
+       own network (needs a prototype)
+     - a backup relay on a free cloud tier
+     - business customers run or pay for their own relay
+2. **Paid developer accounts.** Apple Developer ($99/yr) is needed for macOS
    signing, notarization and the File Provider extension (v0.3). Windows code
-   signing (Azure Trusted Signing is about $10/mo) is optional until v0.5.
-4. **Relays.** n0's public relays are rate-limited and meant for development.
-   For v0.2: run a cheap self-hosted `iroh-relay` (a small VPS), accept the
-   limits, or let users configure their own.
+   signing is optional until v0.5. Revisit when those phases start.
+3. **Commercial-license contact.** Set up a business email address before
+   advertising commercial licenses.
 
 ## Risks
 
@@ -236,4 +246,4 @@ Release, and the app runs from the tray at login.
 | Linux GPU stack variability (Vulkan required) | Test on EndeavourOS (Wayland + X11). Document the requirements. |
 | Placeholder APIs are hard and very different per OS | v0.3 is its own release. Do Windows Cloud Files first (pure Rust via `windows`), then macOS File Provider, then FUSE. |
 | Sync correctness (conflicts, deletes, renames) | Pure engine, property tests, a fault-injection harness, and porting the capstone's audit fixes. |
-| CI minutes on a private repo (macOS minutes count 10×) | Run the full matrix only on PRs, use rust-cache, and go public once the license is set (unlimited minutes). |
+| Slow cold CI builds of GPUI (~35 min on Linux/Windows) | rust-cache saved from `main`. If needed, test the UI-agnostic crates without building the app binary. |
