@@ -69,7 +69,7 @@ but the product is designed fresh.
 | Discovery | `iroh-mdns-address-lookup` (LAN); DNS/pkarr + optional Mainline DHT (v0.2) | LAN works without internet. The DHT avoids depending on any single server. |
 | Pairing | SPAKE2 over a `nebula/pair/1` ALPN with a 6-digit code, then a security-word confirmation; invite link/QR with a high-entropy secret (v0.2) | Same idea as the capstone, adapted to iroh. |
 | Sync protocol | Own ALPN `nebula/sync/1`, modelled on Syncthing BEP: index exchange with per-device sequence numbers (delta index), version vectors, chunk request/response by BLAKE3 hash | Fits file-tree semantics. The iroh-docs/iroh-blobs crates are pre-1.0 and do not fit file trees. |
-| Chunking | Content-defined (port the capstone's LBFS chunker, or `fastcdc` v2020; decided in Phase 1) + BLAKE3 | Small edits to big files send only the changed chunks. |
+| Chunking | Content-defined: FastCDC 2020 (`fastcdc` crate), 4/16/64 KiB, + BLAKE3 (ADR 0006) | Small edits to big files send only the changed chunks. |
 | Index | `rusqlite` (bundled, WAL) | Proven in the capstone, transactional, crash-safe. |
 | File watching | `notify` 9 + `notify-debouncer-full`, plus a periodic rescan | Watchers miss events, and the rescan catches them. |
 | Serialization | `serde` + `postcard` (wire), `serde_json` (IPC/debug) | Compact and fast. |

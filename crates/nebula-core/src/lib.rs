@@ -9,6 +9,8 @@
 /// built from different versions could no longer understand each other.
 pub const PROTOCOL_VERSION: u32 = 0;
 
+pub mod chunker;
+
 #[cfg(test)]
 mod tests {
     use super::*;
