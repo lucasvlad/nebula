@@ -14,3 +14,5 @@ and the project uses [Semantic Versioning](https://semver.org/).
   and a light / dark / follow-system appearance setting.
 - Licensing: PolyForm Noncommercial 1.0.0 with commercial licenses for business use,
   contributor license agreement and CONTRIBUTING guide.
+- Content-defined chunker in `nebula-core` (FastCDC 2020, 4/16/64 KiB, BLAKE3 chunk IDs) with a
+  streaming reader and a benchmark against the capstone chunker (ADR 0006).
