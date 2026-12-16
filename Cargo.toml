@@ -18,6 +18,11 @@ nebula-core = { path = "crates/nebula-core" }
 gpui-kit = "1"
 gpui_platform = "0.3"
 
+notify-debouncer-full = "0.8"
+tempfile = "3"
+thiserror = "2"
+tracing = "0.1"
+
 [workspace.lints.rust]
 unsafe_code = "deny"
 missing_debug_implementations = "warn"
